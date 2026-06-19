@@ -4,54 +4,54 @@ import { useEffect, useRef, useState } from 'react';
 import { Scissors, User, Star, Phone, MapPin, Clock, Menu, X } from 'lucide-react';
 
 const navLinks = [
-  { name: 'РЈСЃР»СѓРіРё', href: '#services' },
-  { name: 'РњР°СЃС‚РµСЂР°', href: '#masters' },
-  { name: 'Р¦РµРЅС‹', href: '#services' },
-  { name: 'РљРѕРЅС‚Р°РєС‚С‹', href: '#contacts' },
+  { name: 'Услуги', href: '#services' },
+  { name: 'Мастера', href: '#masters' },
+  { name: 'Цены', href: '#services' },
+  { name: 'Контакты', href: '#contacts' },
 ];
 
 const services = [
   {
     icon: Scissors,
-    name: 'РЎС‚СЂРёР¶РєР°',
-    price: '800в‚Ѕ',
-    description: 'РљР»Р°СЃСЃРёС‡РµСЃРєР°СЏ РёР»Рё СЃРѕРІСЂРµРјРµРЅРЅР°СЏ СЃС‚СЂРёР¶РєР° СЃ СѓС‡С‘С‚РѕРј РѕСЃРѕР±РµРЅРЅРѕСЃС‚РµР№ Р»РёС†Р°',
+    name: 'Стрижка',
+    price: '800 ₽',
+    description: 'Классическая или современная стрижка с учётом особенностей лица',
   },
   {
     icon: User,
-    name: 'Р‘РѕСЂРѕРґР°',
-    price: '600в‚Ѕ',
-    description: 'РњРѕРґРµР»РёСЂРѕРІР°РЅРёРµ Рё РѕС„РѕСЂРјР»РµРЅРёРµ Р±РѕСЂРѕРґС‹ РїСЂРѕС„РµСЃСЃРёРѕРЅР°Р»СЊРЅС‹Рј РёРЅСЃС‚СЂСѓРјРµРЅС‚РѕРј',
+    name: 'Борода',
+    price: '600 ₽',
+    description: 'Моделирование и оформление бороды профессиональным инструментом',
   },
   {
     icon: Star,
-    name: 'РљРѕРјР±Рѕ',
-    price: '1300в‚Ѕ',
-    description: 'РЎС‚СЂРёР¶РєР° + РѕС„РѕСЂРјР»РµРЅРёРµ Р±РѕСЂРѕРґС‹ вЂ” РёРґРµР°Р»СЊРЅС‹Р№ РІС‹Р±РѕСЂ РґР»СЏ РїРѕР»РЅРѕРіРѕ РїСЂРµРѕР±СЂР°Р¶РµРЅРёСЏ',
+    name: 'Комбо',
+    price: '1300 ₽',
+    description: 'Стрижка + оформление бороды — идеальный выбор для полного преображения',
   },
   {
     icon: Scissors,
-    name: 'РљРѕСЂРѕР»РµРІСЃРєРѕРµ Р±СЂРёС‚СЊС‘',
-    price: '900в‚Ѕ',
-    description: 'РљР»Р°СЃСЃРёС‡РµСЃРєРѕРµ Р±СЂРёС‚СЊС‘ РѕРїР°СЃРЅРѕР№ Р±СЂРёС‚РІРѕР№ СЃ РіРѕСЂСЏС‡РёРјРё РїРѕР»РѕС‚РµРЅС†Р°РјРё',
+    name: 'Классическое бритьё',
+    price: '900 ₽',
+    description: 'Классическое бритьё опасной бритвой с горячими полотенцами',
   },
 ];
 
 const masters = [
   {
-    name: 'РђР»РµРєСЃРµР№',
-    specialty: 'РњР°СЃС‚РµСЂ-Р±Р°СЂР±РµСЂ',
-    experience: '8 Р»РµС‚',
+    name: 'Алексей',
+    specialty: 'Мастер-барбер',
+    experience: '8 лет',
   },
   {
-    name: 'Р”РјРёС‚СЂРёР№',
-    specialty: 'РЎРїРµС†РёР°Р»РёСЃС‚ РїРѕ Р±РѕСЂРѕРґРµ',
-    experience: '5 Р»РµС‚',
+    name: 'Дмитрий',
+    specialty: 'Специалист по бороде',
+    experience: '5 лет',
   },
   {
-    name: 'РЎРµСЂРіРµР№',
-    specialty: 'РЎС‚РёР»РёСЃС‚-РїР°СЂРёРєРјР°С…РµСЂ',
-    experience: '4 РіРѕРґР°',
+    name: 'Сергей',
+    specialty: 'Стилист-парикмахер',
+    experience: '4 года',
   },
 ];
 
@@ -123,7 +123,7 @@ export default function Home() {
               href="https://t.me/xapsu" target="_blank" rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center px-6 py-2.5 gold-gradient text-black font-semibold text-sm uppercase tracking-wider rounded hover:scale-105 transition-transform duration-300"
             >
-              Р—Р°РїРёСЃР°С‚СЊСЃСЏ
+              Записаться
             </a>
 
             <button
@@ -154,7 +154,7 @@ export default function Home() {
                 className="block w-full text-center px-6 py-3 gold-gradient text-black font-semibold text-sm uppercase tracking-wider rounded mt-4"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Р—Р°РїРёСЃР°С‚СЊСЃСЏ
+                Записаться
               </a>
             </div>
           </div>
@@ -227,9 +227,9 @@ export default function Home() {
 
           <AnimatedSection delay="delay-200">
             <p className="text-lg sm:text-xl lg:text-2xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-              РњС‹ РЅРµ РїСЂРѕСЃС‚Рѕ СЃС‚СЂРёР¶С‘Рј вЂ”
+              Мы не просто стрижём —
               <br className="hidden sm:block" />
-              <span className="text-white"> РјС‹ СЃРѕР·РґР°С‘Рј РѕР±СЂР°Р·</span>
+              <span className="text-white">мы создаём образ</span>
             </p>
           </AnimatedSection>
 
@@ -238,7 +238,7 @@ export default function Home() {
               href="https://t.me/xapsu" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center px-10 py-4 shimmer-button text-black font-heading font-semibold text-lg uppercase tracking-wider rounded-lg hover:scale-105 transition-transform duration-300 shadow-lg shadow-gold/20"
             >
-              Р—Р°РїРёСЃР°С‚СЊСЃСЏ СЃРµР№С‡Р°СЃ
+              Записаться сейчас
             </a>
           </AnimatedSection>
         </div>
@@ -255,10 +255,10 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
             {[
-              { value: '5', label: 'Р»РµС‚ РѕРїС‹С‚Р°' },
-              { value: '2000+', label: 'РєР»РёРµРЅС‚РѕРІ' },
-              { value: '15', label: 'РјР°СЃС‚РµСЂРѕРІ' },
-              { value: '4.9', label: 'СЂРµР№С‚РёРЅРі', isRating: true },
+              { value: '5', label: 'лет опыта' },
+              { value: '2000+', label: 'клиентов' },
+              { value: '15', label: 'мастеров' },
+              { value: '4.9', label: 'рейтинг', isRating: true },
             ].map((stat, index) => (
               <AnimatedSection key={stat.label} delay={`delay-${(index + 1) * 100}`}>
                 <div className="text-center">
@@ -279,7 +279,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimatedSection className="text-center mb-16">
             <h2 className="font-heading text-4xl sm:text-5xl font-bold mb-4">
-              РќР°С€Рё <span className="gold-text">СѓСЃР»СѓРіРё</span>
+              Наши <span className="gold-text">услуги</span>
             </h2>
             <div className="w-20 h-1 gold-gradient mx-auto" />
           </AnimatedSection>
@@ -306,7 +306,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimatedSection className="text-center mb-16">
             <h2 className="font-heading text-4xl sm:text-5xl font-bold mb-4">
-              РќР°С€Рё <span className="gold-text">РјР°СЃС‚РµСЂР°</span>
+              Наши <span className="gold-text">мастера</span>
             </h2>
             <div className="w-20 h-1 gold-gradient mx-auto" />
           </AnimatedSection>
@@ -323,7 +323,7 @@ export default function Home() {
                   <p className="text-gray-400 text-sm mb-3 uppercase tracking-wider">{master.specialty}</p>
                   <div className="flex items-center justify-center gap-2 text-gold">
                     <Star className="w-4 h-4" />
-                    <span className="font-heading text-lg">{master.experience} РѕРїС‹С‚Р°</span>
+                    <span className="font-heading text-lg">{master.experience} опыта</span>
                   </div>
                 </div>
               </AnimatedSection>
@@ -342,13 +342,13 @@ export default function Home() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <AnimatedSection>
             <h2 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
-              Р“РѕС‚РѕРІ Рє <span className="gold-text">РЅРѕРІРѕРјСѓ РѕР±СЂР°Р·Сѓ?</span>
+              Готов к <span className="gold-text">новому образу?</span>
             </h2>
           </AnimatedSection>
 
           <AnimatedSection delay="delay-100">
             <p className="text-gray-400 text-lg mb-10 max-w-xl mx-auto">
-              Р—Р°РїРёС€РёСЃСЊ СЃРµР№С‡Р°СЃ Рё РїРѕР»СѓС‡Рё СЃРєРёРґРєСѓ 10% РЅР° РїРµСЂРІРѕРµ РїРѕСЃРµС‰РµРЅРёРµ
+              Запишись сейчас и получи скидку 10% на первое посещение
             </p>
           </AnimatedSection>
 
@@ -357,7 +357,7 @@ export default function Home() {
               href="https://t.me/xapsu" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center px-12 py-5 shimmer-button text-black font-heading font-semibold text-lg uppercase tracking-wider rounded-lg hover:scale-105 transition-transform duration-300 shadow-lg shadow-gold/20"
             >
-              Р—Р°РїРёСЃР°С‚СЊСЃСЏ
+              Записаться
             </a>
           </AnimatedSection>
         </div>
@@ -372,16 +372,16 @@ export default function Home() {
                 <span className="gold-text">BRUTAL</span> <span className="text-white">CUT</span>
               </div>
               <p className="text-gray-400 text-sm leading-relaxed">
-                РџСЂРµРјРёСѓРј Р±Р°СЂР±РµСЂС€РѕРї РґР»СЏ С‚РµС…, РєС‚Рѕ С†РµРЅРёС‚ РєР°С‡РµСЃС‚РІРѕ Рё СЃС‚РёР»СЊ. РЎРѕР·РґР°С‘Рј РѕР±СЂР°Р·С‹, РєРѕС‚РѕСЂС‹Рµ СЂР°Р±РѕС‚Р°СЋС‚.
+                Премиум барбершоп для тех, кто ценит качество и стиль. Создаём образы, которые работают.
               </p>
             </AnimatedSection>
 
             <AnimatedSection delay="delay-100">
-              <h3 className="font-heading text-lg font-semibold mb-4 uppercase tracking-wider">РљРѕРЅС‚Р°РєС‚С‹</h3>
+              <h3 className="font-heading text-lg font-semibold mb-4 uppercase tracking-wider">Контакты</h3>
               <div className="space-y-3">
                 <div className="flex items-center gap-3 text-gray-400">
                   <MapPin className="w-5 h-5 text-gold" />
-                  <span>СѓР». РџСЂРёРјРµСЂРЅР°СЏ, 123</span>
+                  <span>ул. Примерная, 123</span>
                 </div>
                 <div className="flex items-center gap-3 text-gray-400">
                   <Phone className="w-5 h-5 text-gold" />
@@ -391,22 +391,22 @@ export default function Home() {
             </AnimatedSection>
 
             <AnimatedSection delay="delay-200">
-              <h3 className="font-heading text-lg font-semibold mb-4 uppercase tracking-wider">Р§Р°СЃС‹ СЂР°Р±РѕС‚С‹</h3>
+              <h3 className="font-heading text-lg font-semibold mb-4 uppercase tracking-wider">Часы работы</h3>
               <div className="space-y-2 text-gray-400">
                 <div className="flex items-center gap-3">
                   <Clock className="w-5 h-5 text-gold" />
-                  <span>РџРЅ-РџС‚: 10:00 - 21:00</span>
+                  <span>Пн-Пт: 10:00 - 21:00</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Clock className="w-5 h-5 text-gold" />
-                  <span>РЎР±-Р’СЃ: 11:00 - 19:00</span>
+                  <span>Сб-Вс: 11:00 - 19:00</span>
                 </div>
               </div>
             </AnimatedSection>
           </div>
 
           <div className="mt-12 pt-8 border-t border-[#2A2A2A] text-center text-gray-500 text-sm">
-            2024 BRUTAL CUT. Р’СЃРµ РїСЂР°РІР° Р·Р°С‰РёС‰РµРЅС‹.
+            2024 BRUTAL CUT. Все права защищены.
           </div>
         </div>
       </footer>
